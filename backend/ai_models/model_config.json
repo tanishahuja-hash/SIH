@@ -1,0 +1,50 @@
+{
+  "yolo": {
+    "model_path": "yolov8_fra.pt",
+    "confidence_threshold": 0.7,
+    "iou_threshold": 0.5,
+    "classes": [
+      "agriculture",
+      "settlement",
+      "water_body",
+      "road",
+      "forest",
+      "building"
+    ],
+    "input_size": 640,
+    "max_detections": 1000
+  },
+  "unet": {
+    "model_path": "unet_segmentation.pt",
+    "input_size": [
+      256,
+      256
+    ],
+    "classes": [
+      "forest",
+      "agriculture",
+      "water",
+      "urban",
+      "barren"
+    ],
+    "batch_size": 1,
+    "confidence_threshold": 0.5
+  },
+  "resnet": {
+    "model_path": "resnet50_landuse.pt",
+    "input_size": [
+      224,
+      224
+    ],
+    "classes": 8,
+    "batch_size": 1,
+    "confidence_threshold": 0.6
+  },
+  "processing": {
+    "tile_size": 512,
+    "tile_overlap": 64,
+    "max_concurrent_tiles": 4,
+    "enable_gpu": true,
+    "gpu_memory_limit": 0.8
+  }
+}
